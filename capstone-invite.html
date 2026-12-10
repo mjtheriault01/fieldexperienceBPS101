@@ -142,21 +142,22 @@
           <div class="d">Tuesday, December 15, 2026</div>
           <div class="t">8:00 &ndash; 10:00 AM</div>
         </div>
-        <div class="place">Batavia High School &middot; Fine Arts Center &mdash; Black Box &amp; BFAC Lobby</div>
+        <div class="place">Batavia High School &middot; Fine Arts Center &mdash; Black Box &amp; BFAC Atrium</div>
         <div class="guests"><b>Joining you</b>Intern families &middot; Business mentors &amp; partners &middot; BHS &amp; District 101 leaders</div>
 
         <div class="agenda">
-          <div class="row"><div class="tm">8:00 AM</div><div class="w"><b>Arrival &amp; breakfast.</b> Coffee and a bite in the BFAC Lobby.</div></div>
-          <div class="row"><div class="tm">8:30 AM</div><div class="w"><b>Field Experience Spotlight.</b> All 14 interns on the Black Box stage &mdash; ninety seconds each.</div></div>
-          <div class="row"><div class="tm">9:10 AM</div><div class="w"><b>Field Experience Showcase.</b> Walk the lobby and talk with each intern one-on-one.</div></div>
+          <div class="row"><div class="tm">8:00 AM</div><div class="w"><b>Arrival &amp; breakfast.</b> Coffee and a bite in the BFAC Atrium.</div></div>
+          <div class="row"><div class="tm">8:35 AM</div><div class="w"><b>Field Experience Spotlight.</b> All 14 interns on the Black Box stage &mdash; ninety seconds each.</div></div>
+          <div class="row"><div class="tm">9:20 AM</div><div class="w"><b>Field Experience Showcase.</b> Walk the Atrium and talk with each intern one-on-one.</div></div>
         </div>
 
         <div class="btns">
-          <a class="btn btn-main" href="https://docs.google.com/forms/d/e/1FAIpQLScL85hh6ejozcTK84EZyJkGzlL_U8ZtmD861sRnqQ65j1vlQw/viewform?usp=header" target="_blank" rel="noopener">RSVP &rarr;</a>
-          <div class="note">Please respond so we can plan breakfast for the right number of guests</div>
+          <a class="btn btn-main rsvp-only" href="https://docs.google.com/forms/d/e/1FAIpQLScL85hh6ejozcTK84EZyJkGzlL_U8ZtmD861sRnqQ65j1vlQw/viewform?usp=header" target="_blank" rel="noopener">RSVP &rarr;</a>
+          <div class="note rsvp-only">Please respond so we can plan breakfast for the right number of guests</div>
+          <div class="note staff-only" style="display:none">No RSVP needed. Pop in whenever you can!</div>
           <div class="sub">
             <a class="btn btn-ghost" target="_blank" rel="noopener"
-               href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Field%20Experience%20Capstone%20Breakfast&amp;dates=20261215T080000/20261215T100000&amp;ctz=America/Chicago&amp;location=Batavia%20High%20School%20Fine%20Arts%20Center%2C%201201%20Main%20St%2C%20Batavia%2C%20IL&amp;details=Breakfast%2C%20the%20Field%20Experience%20Spotlight%2C%20and%20the%20Field%20Experience%20Showcase.%20Black%20Box%20%26%20BFAC%20Lobby.">+ Google Calendar</a>
+               href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Field%20Experience%20Capstone%20Breakfast&amp;dates=20261215T080000/20261215T100000&amp;ctz=America/Chicago&amp;location=Batavia%20High%20School%20Fine%20Arts%20Center%2C%201201%20Main%20St%2C%20Batavia%2C%20IL&amp;details=Breakfast%2C%20the%20Field%20Experience%20Spotlight%2C%20and%20the%20Field%20Experience%20Showcase.%20Black%20Box%20%26%20BFAC%20Atrium.">+ Google Calendar</a>
             <button class="btn btn-ghost" id="ics">+ Outlook / Apple</button>
             <button class="btn btn-ghost" id="play">&#9654; Watch Our Interns</button>
           </div>
@@ -198,6 +199,11 @@
       env.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
       document.getElementById('tap').addEventListener('click', open);
       if (/[?&]open\b/.test(location.search)) reveal();
+      // ?staff = colleague version: no RSVP, just pop in
+      if (/[?&]staff\b/.test(location.search)) {
+        [].forEach.call(document.querySelectorAll('.rsvp-only'), function (el) { el.style.display = 'none'; });
+        [].forEach.call(document.querySelectorAll('.staff-only'), function (el) { el.style.display = ''; });
+      }
 
       // .ics for Outlook / Apple Calendar
       document.getElementById('ics').addEventListener('click', function () {
@@ -207,7 +213,7 @@
           'DTSTAMP:20261007T120000Z', 'DTSTART:20261215T140000Z', 'DTEND:20261215T160000Z',
           'SUMMARY:Field Experience Capstone Breakfast',
           'LOCATION:Batavia High School Fine Arts Center\\, 1201 Main St\\, Batavia\\, IL',
-          'DESCRIPTION:Breakfast\\, the Field Experience Spotlight\\, and the Field Experience Showcase. Black Box & BFAC Lobby.',
+          'DESCRIPTION:Breakfast\\, the Field Experience Spotlight\\, and the Field Experience Showcase. Black Box & BFAC Atrium.',
           'END:VEVENT', 'END:VCALENDAR'
         ].join('\r\n');
         var a = document.createElement('a');
