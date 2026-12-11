@@ -573,6 +573,11 @@
           <ul class="space-y-1.5">${appHtml}</ul>
         </div>
 
+        ${isBpsModal ? `<a href="/bps101-onboarding" target="_blank" rel="noopener" class="block rounded-xl p-4 border-2 hover:shadow-md transition-shadow" style="border-color:#AC161D;background:#faf4ea">
+          <p class="font-heading font-bold text-sm mb-1" style="color:#AC161D">📋 BPS 101 job? Read the onboarding steps</p>
+          <p class="text-sm text-gray-600">After you apply on RedRover, email the department head, then complete the district hiring steps: paperwork, fingerprinting, physical &amp; drug screen, and an intake meeting. Plan for at least 2 weeks before your first day. <span class="font-semibold underline" style="color:#AC161D">Open the onboarding sheet →</span></p>
+        </a>` : ''}
+
         ${b.appLink ? `<a href="${esc(b.appLink)}" target="_blank" rel="noopener"
           class="block w-full text-center py-3.5 rounded-xl font-heading font-bold text-sm tracking-wide text-white transition-all hover:opacity-90"
           style="background:#AC161D">Apply Now →</a>` : ''}
