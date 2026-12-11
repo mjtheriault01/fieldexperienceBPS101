@@ -578,6 +578,11 @@
           <p class="text-sm text-gray-600">After you apply on RedRover, email the department head, then complete the district hiring steps: paperwork, fingerprinting, physical &amp; drug screen, and an intake meeting. Plan for at least 2 weeks before your first day. <span class="font-semibold underline" style="color:#AC161D">Open the onboarding sheet →</span></p>
         </a>` : ''}
 
+        ${(() => { const m = (b.otherInfo || '').match(/https?:\/\/(www\.)?fieldexperiencebps101\.net\/\S+/); return m ? `<a href="${esc(m[0])}" target="_blank" rel="noopener" class="flex items-center justify-between gap-3 rounded-xl p-4 text-white hover:opacity-90 transition-opacity" style="background:#181212">
+          <span><span class="block font-heading font-bold text-sm" style="color:#FBCD07">📄 See the full experience details</span><span class="block text-xs opacity-80 mt-0.5">Sample experiences, hours and what a past intern did (PDF)</span></span>
+          <span class="font-heading font-bold text-sm flex-shrink-0">Open →</span>
+        </a>` : ''; })()}
+
         ${b.appLink ? `<a href="${esc(b.appLink)}" target="_blank" rel="noopener"
           class="block w-full text-center py-3.5 rounded-xl font-heading font-bold text-sm tracking-wide text-white transition-all hover:opacity-90"
           style="background:#1a3a5c">Apply Now →</a>` : ''}
